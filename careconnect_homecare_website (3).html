@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HARAPAN Kids Care - Home Care Anak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-pink-500 text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">HARAPAN Kids Care</h1>
+            <div class="space-x-4">
+                <a href="#layanan" class="hover:underline">Layanan</a>
+                <a href="#booking" class="hover:underline">Booking</a>
+                <a href="#kontak" class="hover:underline">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="text-center py-16 bg-white">
+        <h2 class="text-4xl font-bold text-pink-600 mb-4">Home Care Anak Bronkopneumonia</h2>
+        <p class="text-lg text-gray-600 mb-6">
+            Pelayanan profesional untuk anak dengan bronkopneumonia langsung di rumah dengan tenaga kesehatan berpengalaman.
+        </p>
+        <a href="#booking" class="bg-pink-500 text-white px-6 py-3 rounded-xl shadow-lg hover:bg-pink-600">Booking Sekarang</a>
+    </section>
+
+    <!-- Services -->
+    <section id="layanan" class="py-16">
+        <div class="container mx-auto text-center">
+            <h3 class="text-3xl font-bold text-pink-600 mb-10">Tindakan yang Tersedia</h3>
+            <div class="grid md:grid-cols-2 gap-8 px-6">
+                <div class="bg-white p-6 rounded-2xl shadow-md">
+                    <h4 class="text-xl font-semibold mb-2">Fisioterapi Dada</h4>
+                    <p class="text-gray-600">Membantu pengeluaran sekret dan memperbaiki pernapasan anak.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md">
+                    <h4 class="text-xl font-semibold mb-2">Inhalasi / Nebulizer</h4>
+                    <p class="text-gray-600">Terapi inhalasi untuk membantu melegakan saluran pernapasan anak.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="bg-white py-16">
+        <div class="container mx-auto max-w-xl px-6">
+            <h3 class="text-3xl font-bold text-pink-600 mb-6 text-center">Form Booking</h3>
+            <form onsubmit="kirimWhatsApp(); return false;" class="space-y-4">
+                <input type="text" id="nama" placeholder="Nama Anak" required class="w-full p-3 border rounded-xl">
+                <input type="text" id="orangtua" placeholder="Nama Orang Tua" required class="w-full p-3 border rounded-xl">
+                <input type="text" id="alamat" placeholder="Alamat Lengkap" required class="w-full p-3 border rounded-xl">
+                <select id="tindakan" required class="w-full p-3 border rounded-xl">
+                    <option value="">Pilih Tindakan</option>
+                    <option>Fisioterapi Dada</option>
+                    <option>Inhalasi / Nebulizer</option>
+                </select>
+                <input type="date" id="tanggal" required class="w-full p-3 border rounded-xl">
+                <button type="submit" class="w-full bg-green-500 text-white p-3 rounded-xl hover:bg-green-600">Kirim ke WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="kontak" class="py-16 text-center">
+        <h3 class="text-3xl font-bold text-pink-600 mb-6">Hubungi Kami</h3>
+        <p class="text-gray-600">WhatsApp: 0895345091333</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pink-500 text-white text-center p-4">
+        <p>© 2026 HARAPAN Kids Care - Home Care Anak Bronkopneumonia</p>
+    </footer>
+
+<script>
+function kirimWhatsApp() {
+    var nama = document.getElementById("nama").value;
+    var orangtua = document.getElementById("orangtua").value;
+    var alamat = document.getElementById("alamat").value;
+    var tindakan = document.getElementById("tindakan").value;
+    var tanggal = document.getElementById("tanggal").value;
+
+    var pesan = `Halo HARAPAN Kids Care,%0ASaya ingin booking home care anak bronkopneumonia:%0A%0ANama Anak: ${nama}%0ANama Orang Tua: ${orangtua}%0AAlamat: ${alamat}%0ATindakan: ${tindakan}%0ATanggal Kunjungan: ${tanggal}`;
+
+    var nomorWA = "62895345091333";
+    window.open(`https://wa.me/${nomorWA}?text=${pesan}`, '_blank');
+}
+</script>
+
+</body>
+</html>
